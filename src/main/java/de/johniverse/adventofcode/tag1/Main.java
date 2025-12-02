@@ -5,7 +5,7 @@ import java.util.List;
 
 public class Main {
   public static void main(String[] args) {
-    List<String> input = InputLoader.getInput("tag1/input");
+    List<String> input = InputLoader.getInput(1, "input");
     Tresor tresor = new Tresor();
 
     for (String line : input) {

@@ -7,10 +7,15 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class InputLoader {
-  public static List<String> getInput(String path) {
+
+  private InputLoader() {}
+
+  public static List<String> getInput(int tag, String filename) {
     List<String> input = new ArrayList<>();
+    Path path = Path.of("src/main/resources/de/johniverse/adventofcode/Tag" + tag,
+        filename + ".txt");
     try {
-      input = Files.readAllLines(Path.of("src/main/resources/de/johniverse/adventofcode/" + path + ".txt"));
+      input = Files.readAllLines(path);
     }  catch (IOException e) {
       e.printStackTrace();
     }
